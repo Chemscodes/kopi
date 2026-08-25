@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOPI Lounge 21 — Coffee Shop à Skikda</title>
+<meta name="description" content="KOPI Lounge 21 — Rue Ali Abdenour, Skikda. Coffee shop aux standards internationaux. قهوة مرة وقعدة حلوة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Outfit:wght@200;300;400;500;600;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        espresso:  '#1C110A',
+        moka:      '#2E1B10',
+        roast:     '#4A2C1A',
+        caramel:   '#C08552',
+        latte:     '#DAB49D',
+        crema:     '#E8D5C0',
+        cream:     '#F5EDE3',
+        gold:      '#E0A458',
+        mint:      '#7C9885',
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        sans:    ['Outfit', 'system-ui', 'sans-serif'],
+        ar:      ['Cairo', 'sans-serif'],
+      },
+      keyframes: {
+        steam:     { '0%':{transform:'translateY(0) scaleX(1)',opacity:'0'}, '15%':{opacity:'.5'}, '50%':{transform:'translateY(-28px) scaleX(1.4)',opacity:'.25'}, '95%':{transform:'translateY(-60px) scaleX(2)',opacity:'0'}, '100%':{opacity:'0'} },
+        floaty:    { '0%,100%':{transform:'translateY(0) rotate(0deg)'}, '50%':{transform:'translateY(-18px) rotate(4deg)'} },
+        spinSlow:  { to:{transform:'rotate(360deg)'} },
+        marquee:   { from:{transform:'translateX(0)'}, to:{transform:'translateX(-50%)'} },
+        shimmer:   { '0%':{backgroundPosition:'-200% 0'}, '100%':{backgroundPosition:'200% 0'} },
+        beanFall:  { '0%':{transform:'translateY(-10vh) rotate(0deg)',opacity:'0'}, '10%':{opacity:'.35'}, '90%':{opacity:'.25'}, '100%':{transform:'translateY(110vh) rotate(720deg)',opacity:'0'} },
+        pulseRing: { '0%':{transform:'scale(.85)',opacity:'.7'}, '100%':{transform:'scale(2.2)',opacity:'0'} },
+        wiggle:    { '0%,100%':{transform:'rotate(-8deg)'}, '50%':{transform:'rotate(8deg)'} },
+      },
+      animation: {
+        steam:    'steam 4s ease-in-out infinite',
+        floaty:   'floaty 6s ease-in-out infinite',
+        spinSlow: 'spinSlow 26s linear infinite',
+        marquee:  'marquee 28s linear infinite',
+        shimmer:  'shimmer 6s linear infinite',
+        beanFall: 'beanFall 14s linear infinite',
+        pulseRing:'pulseRing 2.4s ease-out infinite',
+        wiggle:   'wiggle 2.5s ease-in-out infinite',
+      },
+    }
+  }
+}
+</script>
+<style>
+  ::selection{background:#E0A458;color:#1C110A}
+  body{background:#1C110A;overflow-x:hidden}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#1C110A}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#C08552,#4A2C1A);border-radius:99px}
+
+  #bar{transform-origin:0 50%;transform:scaleX(0)}
+
+  .rv{opacity:0;transform:translateY(38px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv-l{opacity:0;transform:translateX(-50px);transition:all 1s cubic-bezier(.16,1,.3,1)}.rv-l.in{opacity:1;transform:none}
+  .rv-r{opacity:0;transform:translateX(50px);transition:all 1s cubic-bezier(.16,1,.3,1)}.rv-r.in{opacity:1;transform:none}
+  .rv-s{opacity:0;transform:scale(.9);transition:all 1s cubic-bezier(.16,1,.3,1)}.rv-s.in{opacity:1;transform:none}
+
+  .ch{display:inline-block;opacity:0;transform:translateY(90%) rotate(6deg);transition:all .8s cubic-bezier(.16,1,.3,1)}
+  .ch.in{opacity:1;transform:none}
+
+  .mag{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+
+  #glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:5;
+    background:radial-gradient(circle,rgba(224,164,88,.13),transparent 62%);
+    transform:translate(-50%,-50%);transition:opacity .4s;mix-blend-mode:screen}
+
+  .grad{background:linear-gradient(100deg,#E8D5C0 0%,#E0A458 35%,#fff2dd 50%,#C08552 65%,#E8D5C0 100%);
+    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 6s linear infinite}
+
+  .glass{background:rgba(74,44,26,.28);backdrop-filter:blur(14px);border:1px solid rgba(224,164,88,.16)}
+  .tilt{transition:transform .35s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d}
+  .card-shine{position:relative;overflow:hidden}
+  .card-shine::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.10) 50%,transparent 65%);
+    transform:translateX(-120%);transition:transform .8s}
+  .card-shine:hover::after{transform:translateX(120%)}
+
+  .ul{position:relative}
+  .ul::after{content:'';position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:#E0A458;transition:width .35s cubic-bezier(.16,1,.3,1)}
+  .ul:hover::after,.ul.act::after{width:100%}
+
+  .tab.act{background:linear-gradient(135deg,#C08552,#E0A458);color:#1C110A;box-shadow:0 8px 30px -8px rgba(224,164,88,.7);border-color:transparent}
+
+  #grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  #load{position:fixed;inset:0;z-index:100;background:#1C110A;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+  #load.done{opacity:0;visibility:hidden}
+
+  .divider-bean{display:inline-block;width:6px;height:9px;border-radius:50%;background:#1C110A;opacity:.4;transform:rotate(30deg)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .rv,.ch,.rv-l,.rv-r,.rv-s{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+
+<body class="font-sans text-crema antialiased">
+
+<!-- ══════════ LOADER ══════════ -->
+<div id="load">
+  <div class="text-center">
+    <div class="relative w-24 h-24 mx-auto mb-6">
+      <div class="absolute inset-0 rounded-full border-2 border-caramel/25"></div>
+      <div class="absolute inset-0 rounded-full border-t-2 border-gold animate-spin"></div>
+      <div class="absolute inset-0 grid place-items-center text-3xl">☕</div>
+    </div>
+    <p class="font-display italic text-latte tracking-widest text-sm">Le café infuse…</p>
+    <div class="mt-4 h-[2px] w-40 mx-auto bg-roast overflow-hidden rounded-full">
+      <div id="loadbar" class="h-full w-0 bg-gradient-to-r from-caramel to-gold transition-[width] duration-[1400ms] ease-out"></div>
+    </div>
+  </div>
+</div>
+
+<div id="grain"></div>
+<div id="glow" class="opacity-0"></div>
+<div class="fixed top-0 left-0 right-0 h-[3px] z-[60]">
+  <div id="bar" class="h-full bg-gradient-to-r from-roast via-caramel to-gold"></div>
+</div>
+
+<!-- grains qui tombent -->
+<div id="beans" class="fixed inset-0 pointer-events-none z-[1] overflow-hidden"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="#hero" class="group flex items-center gap-3">
+        <div class="relative w-11 h-11 grid place-items-center rounded-full bg-gradient-to-br from-caramel to-roast shadow-lg shadow-black/40">
+          <span class="text-lg">☕</span>
+          <span class="absolute inset-0 rounded-full border border-gold/50 animate-pulseRing"></span>
+        </div>
+        <div class="leading-none">
+          <p class="font-display font-black text-xl tracking-tight text-cream">KOPI<span class="text-gold">.</span></p>
+          <p class="text-[10px] tracking-[.35em] text-latte/70 uppercase">Lounge 21</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-9 text-sm text-crema/80">
+        <a href="#about"   class="ul nl hover:text-gold transition">L'esprit</a>
+        <a href="#menu"    class="ul nl hover:text-gold transition">La carte</a>
+        <a href="#galerie" class="ul nl hover:text-gold transition">Galerie</a>
+        <a href="#avis"    class="ul nl hover:text-gold transition">Avis</a>
+        <a href="#contact" class="ul nl hover:text-gold transition">Nous trouver</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+213770868547" class="mag hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-caramel to-gold text-espresso font-semibold text-sm hover:shadow-[0_10px_35px_-8px_rgba(224,164,88,.8)] transition-shadow">
+          <span class="w-1.5 h-1.5 rounded-full bg-espresso animate-ping"></span> 0770 86 85 47
+        </a>
+        <button id="burger" aria-label="Menu" class="lg:hidden w-11 h-11 grid place-items-center rounded-full glass">
+          <span class="block space-y-[5px]">
+            <span class="block w-5 h-[2px] bg-cream"></span>
+            <span class="block w-5 h-[2px] bg-cream"></span>
+            <span class="block w-3 h-[2px] bg-gold ml-auto"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mob" class="lg:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 ease-out bg-espresso/95 backdrop-blur-xl border-y border-caramel/10">
+    <div class="px-6 py-6 text-lg font-display">
+      <a href="#about"   class="mlink block py-3 border-b border-caramel/10">L'esprit</a>
+      <a href="#menu"    class="mlink block py-3 border-b border-caramel/10">La carte</a>
+      <a href="#galerie" class="mlink block py-3 border-b border-caramel/10">Galerie</a>
+      <a href="#avis"    class="mlink block py-3 border-b border-caramel/10">Avis</a>
+      <a href="#contact" class="mlink block py-3">Nous trouver</a>
+      <a href="tel:+213770868547" class="mt-4 inline-block px-6 py-3 rounded-full bg-gold text-espresso font-semibold text-base">Appeler · 0770 86 85 47</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero" class="relative min-h-[100svh] flex items-center overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_10%,#4A2C1A_0%,#2E1B10_40%,#1C110A_75%)]"></div>
+  <div class="absolute -top-40 -right-40 w-[38rem] h-[38rem] rounded-full bg-caramel/10 blur-[120px] animate-floaty"></div>
+  <div class="absolute -bottom-52 -left-32 w-[34rem] h-[34rem] rounded-full bg-gold/[.07] blur-[120px] animate-floaty" style="animation-delay:-3s"></div>
+
+  <!-- tampon rotatif -->
+  <div class="absolute top-28 right-6 md:right-16 w-28 h-28 md:w-36 md:h-36 opacity-70 animate-spinSlow pointer-events-none">
+    <svg viewBox="0 0 200 200" class="w-full h-full">
+      <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+      <text class="fill-gold" style="font-size:16px;letter-spacing:5.5px;font-family:Outfit,sans-serif">
+        <textPath href="#circ">· KOPI LOUNGE 21 · SKIKDA · SPECIALTY COFFEE </textPath>
+      </text>
+    </svg>
+    <div class="absolute inset-0 grid place-items-center text-2xl">✦</div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-20 w-full">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+      <div class="lg:col-span-7">
+        <div class="rv inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs tracking-[.2em] uppercase text-latte mb-7">
+          <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+          Rue Ali Abdenour · Skikda
+        </div>
+
+        <h1 class="font-display font-black leading-[.92] text-[3.2rem] sm:text-7xl lg:text-[5.6rem] tracking-tight">
+          <span class="split block text-cream">Le café qui</span>
+          <span class="split block grad italic">réveille Skikda</span>
+        </h1>
+
+        <p dir="rtl" class="rv font-ar text-2xl md:text-3xl text-gold/90 mt-6" style="transition-delay:.35s">قهوة مرة وقعدة حلوة</p>
+
+        <p class="rv max-w-xl text-crema/65 text-lg mt-6 leading-relaxed" style="transition-delay:.45s">
+          Pour la première fois à Skikda, un coffee shop aux standards internationaux.
+          Grains sélectionnés, extraction maîtrisée, et une salle pensée pour qu'on y reste.
+        </p>
+
+        <div class="rv flex flex-wrap gap-4 mt-10" style="transition-delay:.55s">
+          <a href="#menu" class="mag group relative px-8 py-4 rounded-full bg-gradient-to-r from-caramel to-gold text-espresso font-bold overflow-hidden">
+            <span class="relative z-10 flex items-center gap-2">Découvrir la carte
+              <svg class="w-4 h-4 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="absolute inset-0 bg-cream translate-y-full group-hover:translate-y-0 transition-transform duration-500"></span>
+          </a>
+          <a href="https://maps.google.com/?q=VWH4%2BWF+Skikda" target="_blank" rel="noopener"
+             class="mag px-8 py-4 rounded-full border border-caramel/40 text-crema hover:border-gold hover:bg-gold/10 transition-colors font-medium">
+            Itinéraire →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 mt-14 max-w-lg">
+          <div class="rv" style="transition-delay:.6s">
+            <p class="font-display text-4xl text-gold"><span class="num" data-to="4.2" data-dec="1">0</span></p>
+            <p class="text-xs text-crema/50 mt-1 tracking-wider uppercase">Note Google</p>
+          </div>
+          <div class="rv border-l border-caramel/20 pl-6" style="transition-delay:.7s">
+            <p class="font-display text-4xl text-gold"><span class="num" data-to="17">0</span></p>
+            <p class="text-xs text-crema/50 mt-1 tracking-wider uppercase">Avis clients</p>
+          </div>
+          <div class="rv border-l border-caramel/20 pl-6" style="transition-delay:.8s">
+            <p class="font-display text-4xl text-gold"><span class="num" data-to="100">0</span><span class="text-2xl">%</span></p>
+            <p class="text-xs text-crema/50 mt-1 tracking-wider uppercase">Arabica</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- tasse animée -->
+      <div class="lg:col-span-5 relative rv-s">
+        <div class="relative mx-auto w-full max-w-sm aspect-square">
+          <div class="absolute inset-6 rounded-full bg-gradient-to-br from-roast/60 to-transparent blur-2xl"></div>
+          <div class="absolute inset-0 rounded-full border border-caramel/20"></div>
+          <div class="absolute inset-8 rounded-full border border-caramel/10"></div>
+
+          <div class="absolute left-1/2 -translate-x-1/2 top-[16%] flex gap-5">
+            <span class="block w-2 h-14 rounded-full bg-gradient-to-t from-crema/50 to-transparent blur-[3px] animate-steam"></span>
+            <span class="block w-2 h-14 rounded-full bg-gradient-to-t from-crema/50 to-transparent blur-[3px] animate-steam" style="animation-delay:1.1s"></span>
+            <span class="block w-2 h-14 rounded-full bg-gradient-to-t from-crema/50 to-transparent blur-[3px] animate-steam" style="animation-delay:2.2s"></span>
+          </div>
+
+          <div class="absolute inset-x-0 bottom-[16%] flex justify-center animate-floaty">
+            <div class="relative">
+              <div class="relative w-48 h-40 rounded-b-[5rem] rounded-t-2xl bg-gradient-to-b from-cream to-latte shadow-[0_30px_60px_-15px_rgba(0,0,0,.7)] overflow-hidden">
+                <div class="absolute inset-x-3 top-3 h-9 rounded-full bg-gradient-to-b from-roast to-moka"></div>
+              </div>
+              <div class="absolute -right-9 top-8 w-14 h-16 rounded-r-full border-[9px] border-l-0 border-cream"></div>
+              <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-56 h-4 rounded-full bg-black/50 blur-md"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <a href="#about" class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-crema/40 hover:text-gold transition">
+    <span class="text-[10px] tracking-[.35em] uppercase">Scroll</span>
+    <span class="w-[1px] h-12 bg-gradient-to-b from-gold to-transparent"></span>
+  </a>
+</section>
+
+<!-- ══════════ BANDEAU DÉFILANT ══════════ -->
+<div class="relative py-5 bg-gradient-to-r from-caramel via-gold to-caramel overflow-hidden border-y border-espresso/20">
+  <div class="flex w-max animate-marquee">
+    <div class="flex items-center gap-8 pr-8 text-espresso font-display font-bold text-xl md:text-2xl whitespace-nowrap">
+      <span>ESPRESSO</span><span class="divider-bean"></span><span>MATCHA LATTE</span><span class="divider-bean"></span>
+      <span class="font-ar">قهوة مرة</span><span class="divider-bean"></span><span>COLD BREW</span><span class="divider-bean"></span>
+      <span>PANCAKES</span><span class="divider-bean"></span><span>SKIKDA</span><span class="divider-bean"></span>
+      <span>V60 FILTER</span><span class="divider-bean"></span><span>TIRAMISU</span><span class="divider-bean"></span>
+    </div>
+    <div class="flex items-center gap-8 pr-8 text-espresso font-display font-bold text-xl md:text-2xl whitespace-nowrap" aria-hidden="true">
+      <span>ESPRESSO</span><span class="divider-bean"></span><span>MATCHA LATTE</span><span class="divider-bean"></span>
+      <span class="font-ar">قهوة مرة</span><span class="divider-bean"></span><span>COLD BREW</span><span class="divider-bean"></span>
+      <span>PANCAKES</span><span class="divider-bean"></span><span>SKIKDA</span><span class="divider-bean"></span>
+      <span>V60 FILTER</span><span class="divider-bean"></span><span>TIRAMISU</span><span class="divider-bean"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ L'ESPRIT ══════════ -->
+<section id="about" class="relative py-28 md:py-36 bg-moka">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <div class="rv-l">
+        <p class="text-gold text-xs tracking-[.4em] uppercase mb-4">01 — L'esprit</p>
+        <h2 class="font-display text-4xl md:text-6xl font-black leading-tight text-cream">
+          Une <span class="italic grad">parenthèse</span><br>au cœur de la ville
+        </h2>
+        <p class="text-crema/60 mt-7 leading-relaxed text-lg">
+          KOPI Lounge 21, c'est d'abord une adresse : Rue Ali Abdenour, à deux pas du Lycée Nahda.
+          C'est ensuite une obsession — celle du café bien fait, servi dans un espace où la lumière,
+          le bois et le calme font le reste.
+        </p>
+        <p class="text-crema/60 mt-4 leading-relaxed text-lg">
+          Travailler, réviser, discuter des heures ou juste souffler entre deux rendez-vous :
+          la maison est faite pour ça.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mt-10">
+          <div class="glass card-shine rounded-2xl p-5 tilt">
+            <p class="text-2xl mb-2">🌱</p>
+            <p class="font-semibold text-cream">Grain frais</p>
+            <p class="text-sm text-crema/55 mt-1">Torréfaction suivie, mouture à la commande.</p>
+          </div>
+          <div class="glass card-shine rounded-2xl p-5 tilt">
+            <p class="text-2xl mb-2">📶</p>
+            <p class="font-semibold text-cream">Wi-Fi &amp; prises</p>
+            <p class="text-sm text-crema/55 mt-1">Le spot des étudiants et des freelances.</p>
+          </div>
+          <div class="glass card-shine rounded-2xl p-5 tilt">
+            <p class="text-2xl mb-2">🪑</p>
+            <p class="font-semibold text-cream">Salle cosy</p>
+            <p class="text-sm text-crema/55 mt-1">Banquettes, lumière douce, zéro bruit inutile.</p>
+          </div>
+          <div class="glass card-shine rounded-2xl p-5 tilt">
+            <p class="text-2xl mb-2">💳</p>
+            <p class="font-semibold text-cream">1 – 1 000 DA</p>
+            <p class="text-sm text-crema/55 mt-1">Un budget qui reste raisonnable.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv-r relative h-[520px]">
+        <div class="absolute top-0 right-0 w-[62%] h-[58%] rounded-3xl overflow-hidden shadow-2xl shadow-black/60 tilt group">
+          <div class="w-full h-full bg-gradient-to-br from-roast via-moka to-espresso grid place-items-center relative">
+            <p dir="rtl" class="font-ar text-3xl md:text-4xl text-cream/90 text-center px-6 leading-snug group-hover:scale-105 transition-transform duration-700">قهوة مرة<br>وقعدة حلوة</p>
+            <span class="absolute bottom-4 right-5 text-[10px] tracking-widest text-gold/70 uppercase">Notre mur</span>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-[58%] h-[52%] rounded-3xl overflow-hidden shadow-2xl shadow-black/60 tilt bg-gradient-to-br from-caramel to-roast grid place-items-center">
+          <div class="text-center">
+            <p class="text-6xl animate-floaty">☕</p>
+            <p class="text-espresso font-display font-bold mt-2">Latte art</p>
+          </div>
+        </div>
+        <div class="absolute top-[46%] left-[42%] w-32 h-32 rounded-full bg-gold grid place-items-center rotate-12 shadow-xl shadow-black/50 animate-floaty" style="animation-delay:-2s">
+          <p class="text-espresso font-display font-black text-center leading-tight text-sm">OPEN<br>11:00</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LA CARTE ══════════ -->
+<section id="menu" class="relative py-28 md:py-36 bg-espresso overflow-hidden">
+  <div class="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-caramel/[.07] blur-[110px]"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+    <div class="text-center max-w-2xl mx-auto rv">
+      <p class="text-gold text-xs tracking-[.4em] uppercase mb-4">02 — La carte</p>
+      <h2 class="font-display text-4xl md:text-6xl font-black text-cream">Ce qu'on <span class="italic grad">sert</span></h2>
+      <p class="text-crema/55 mt-5">Prix en dinars, service compris. La carte évolue avec les saisons.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mt-12 rv">
+      <button class="tab act px-6 py-2.5 rounded-full text-sm font-semibold border border-caramel/25 text-crema transition-all duration-300" data-cat="all">Tout</button>
+      <button class="tab px-6 py-2.5 rounded-full text-sm font-semibold border border-caramel/25 text-crema transition-all duration-300" data-cat="chaud">Cafés chauds</button>
+      <button class="tab px-6 py-2.5 rounded-full text-sm font-semibold border border-caramel/25 text-crema transition-all duration-300" data-cat="froid">Boissons froides</button>
+      <button class="tab px-6 py-2.5 rounded-full text-sm font-semibold border border-caramel/25 text-crema transition-all duration-300" data-cat="sucre">Gourmandises</button>
+      <button class="tab px-6 py-2.5 rounded-full text-sm font-semibold border border-caramel/25 text-crema transition-all duration-300" data-cat="sale">Salé</button>
+    </div>
+
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12"></div>
+
+    <p class="text-center text-crema/40 text-sm mt-12 rv">Carte indicative · Les prix peuvent évoluer sans préavis.</p>
+  </div>
+</section>
+
+<!-- ══════════ GALERIE ══════════ -->
+<section id="galerie" class="relative py-28 md:py-36 bg-moka">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 rv">
+      <div>
+        <p class="text-gold text-xs tracking-[.4em] uppercase mb-4">03 — Galerie</p>
+        <h2 class="font-display text-4xl md:text-6xl font-black text-cream">L'ambiance <span class="italic grad">maison</span></h2>
+      </div>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="mag ul text-latte hover:text-gold transition text-sm tracking-wider uppercase">Voir sur Instagram ↗</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+      <div class="rv-s group relative col-span-2 md:row-span-2 min-h-[16rem] md:min-h-[29rem] rounded-3xl overflow-hidden bg-gradient-to-br from-roast to-espresso cursor-pointer">
+        <div class="absolute inset-0 grid place-items-center text-7xl group-hover:scale-110 transition-transform duration-700">🛋️</div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-transparent opacity-70"></div>
+        <div class="absolute bottom-5 left-5 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+          <p class="font-display text-2xl text-cream">La banquette</p><p class="text-xs text-gold tracking-widest uppercase">Coin lecture</p>
+        </div>
+      </div>
+      <div class="rv-s group relative h-48 md:h-56 rounded-3xl overflow-hidden bg-gradient-to-br from-caramel to-roast cursor-pointer" style="transition-delay:.1s">
+        <div class="absolute inset-0 grid place-items-center text-5xl group-hover:rotate-12 transition-transform duration-500">☕</div>
+        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/60 transition-colors duration-500 grid place-items-center">
+          <p class="opacity-0 group-hover:opacity-100 transition text-cream font-display text-lg">Cappuccino</p>
+        </div>
+      </div>
+      <div class="rv-s group relative h-48 md:h-56 rounded-3xl overflow-hidden bg-gradient-to-br from-mint/70 to-roast cursor-pointer" style="transition-delay:.2s">
+        <div class="absolute inset-0 grid place-items-center text-5xl group-hover:rotate-12 transition-transform duration-500">🍵</div>
+        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/60 transition-colors duration-500 grid place-items-center">
+          <p class="opacity-0 group-hover:opacity-100 transition text-cream font-display text-lg">Matcha</p>
+        </div>
+      </div>
+      <div class="rv-s group relative h-48 md:h-56 rounded-3xl overflow-hidden bg-gradient-to-br from-gold to-caramel cursor-pointer" style="transition-delay:.3s">
+        <div class="absolute inset-0 grid place-items-center text-5xl group-hover:rotate-12 transition-transform duration-500">🥐</div>
+        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/60 transition-colors duration-500 grid place-items-center">
+          <p class="opacity-0 group-hover:opacity-100 transition text-cream font-display text-lg">Pâtisserie</p>
+        </div>
+      </div>
+      <div class="rv-s group relative h-48 md:h-56 rounded-3xl overflow-hidden bg-gradient-to-br from-roast to-moka cursor-pointer" style="transition-delay:.4s">
+        <div class="absolute inset-0 grid place-items-center text-5xl group-hover:rotate-12 transition-transform duration-500">🧋</div>
+        <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/60 transition-colors duration-500 grid place-items-center">
+          <p class="opacity-0 group-hover:opacity-100 transition text-cream font-display text-lg">Iced latte</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AVIS ══════════ -->
+<section id="avis" class="relative py-28 md:py-36 bg-espresso overflow-hidden">
+  <div class="absolute -bottom-32 right-0 w-[30rem] h-[30rem] rounded-full bg-gold/[.06] blur-[120px]"></div>
+
+  <div class="relative max-w-5xl mx-auto px-5 md:px-8 text-center">
+    <p class="text-gold text-xs tracking-[.4em] uppercase mb-4 rv">04 — Avis</p>
+    <h2 class="font-display text-4xl md:text-6xl font-black text-cream rv">Ils sont <span class="italic grad">passés</span></h2>
+
+    <div class="rv flex items-center justify-center gap-4 mt-7">
+      <div class="flex gap-1 text-2xl text-gold">★★★★<span class="text-gold/30">★</span></div>
+      <p class="text-crema/60"><span class="font-display text-2xl text-cream">4,2</span> · 17 avis Google</p>
+    </div>
+
+    <div class="relative mt-14 min-h-[16rem]">
+      <div id="quotes"></div>
+      <div id="dots" class="flex justify-center gap-2 mt-8"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact" class="relative py-28 md:py-36 bg-moka">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-2 gap-14">
+
+      <div class="rv-l">
+        <p class="text-gold text-xs tracking-[.4em] uppercase mb-4">05 — Nous trouver</p>
+        <h2 class="font-display text-4xl md:text-6xl font-black text-cream leading-tight">Passez<br><span class="italic grad">quand vous voulez</span></h2>
+
+        <div class="mt-10">
+          <div class="group flex gap-5 py-5 border-b border-caramel/15">
+            <span class="text-2xl group-hover:scale-125 transition-transform">📍</span>
+            <div>
+              <p class="text-xs tracking-[.25em] uppercase text-gold/70">Adresse</p>
+              <p class="text-cream text-lg mt-1">Rue Ali Abdenour, Skikda</p>
+              <p class="text-crema/50 text-sm">Situé dans : Lycée Nahda · Plus Code VWH4+WF</p>
+            </div>
+          </div>
+          <a href="tel:+213770868547" class="group flex gap-5 py-5 border-b border-caramel/15">
+            <span class="text-2xl group-hover:scale-125 transition-transform">📞</span>
+            <div>
+              <p class="text-xs tracking-[.25em] uppercase text-gold/70">Téléphone</p>
+              <p class="text-cream text-lg mt-1 group-hover:text-gold transition">0770 86 85 47</p>
+            </div>
+          </a>
+          <div class="group flex gap-5 py-5 border-b border-caramel/15">
+            <span class="text-2xl group-hover:scale-125 transition-transform">🕚</span>
+            <div>
+              <p class="text-xs tracking-[.25em] uppercase text-gold/70">Horaires</p>
+              <p class="text-cream text-lg mt-1">Tous les jours dès <span class="text-gold">11:00</span></p>
+              <p class="text-crema/50 text-sm">Horaires susceptibles de varier pendant le Mawlid</p>
+            </div>
+          </div>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="group flex gap-5 py-5">
+            <span class="text-2xl group-hover:scale-125 transition-transform">📸</span>
+            <div>
+              <p class="text-xs tracking-[.25em] uppercase text-gold/70">Instagram</p>
+              <p class="text-cream text-lg mt-1 group-hover:text-gold transition">@kopi_lounge21 ↗</p>
+            </div>
+          </a>
+        </div>
+
+        <div id="statut" class="mt-8 inline-flex items-center gap-3 px-5 py-3 rounded-full glass">
+          <span class="w-2.5 h-2.5 rounded-full bg-mint animate-pulse"></span>
+          <span class="text-sm text-crema/80">Chargement du statut…</span>
+        </div>
+      </div>
+
+      <div class="rv-r">
+        <div class="relative h-full min-h-[26rem] rounded-3xl overflow-hidden glass p-2">
+          <div class="relative h-full rounded-2xl overflow-hidden bg-gradient-to-br from-roast via-moka to-espresso grid place-items-center">
+            <div class="absolute inset-0 opacity-25"
+                 style="background-image:linear-gradient(rgba(224,164,88,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(224,164,88,.35) 1px,transparent 1px);background-size:52px 52px"></div>
+            <div class="absolute left-0 right-0 top-1/2 h-6 bg-caramel/15 -rotate-6"></div>
+            <div class="absolute top-0 bottom-0 left-1/3 w-5 bg-caramel/10 rotate-3"></div>
+
+            <div class="relative text-center">
+              <div class="relative w-16 h-16 mx-auto grid place-items-center">
+                <span class="absolute inset-0 rounded-full bg-gold/40 animate-pulseRing"></span>
+                <span class="absolute inset-0 rounded-full bg-gold/40 animate-pulseRing" style="animation-delay:1.2s"></span>
+                <span class="relative w-12 h-12 rounded-full bg-gradient-to-br from-gold to-caramel grid place-items-center text-2xl shadow-xl">☕</span>
+              </div>
+              <p class="font-display text-2xl text-cream mt-5">KOPI Lounge 21</p>
+              <p class="text-crema/55 text-sm">Rue Ali Abdenour · Skikda</p>
+              <a href="https://maps.google.com/?q=VWH4%2BWF+Skikda" target="_blank" rel="noopener"
+                 class="mag inline-block mt-6 px-7 py-3 rounded-full bg-gold text-espresso font-semibold hover:shadow-[0_10px_35px_-8px_rgba(224,164,88,.8)] transition">
+                Ouvrir dans Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="relative py-24 bg-gradient-to-r from-caramel via-gold to-caramel overflow-hidden">
+  <div class="absolute inset-0 opacity-10"
+       style="background-image:radial-gradient(circle at 25% 30%,#1C110A 2px,transparent 2px);background-size:34px 34px"></div>
+  <div class="relative max-w-4xl mx-auto px-5 text-center rv">
+    <p dir="rtl" class="font-ar text-3xl md:text-5xl text-espresso font-black">قهوة مرة وقعدة حلوة</p>
+    <p class="font-display text-espresso/70 text-lg md:text-xl mt-4 italic">On garde une table au chaud pour vous.</p>
+    <a href="tel:+213770868547" class="mag inline-flex items-center gap-3 mt-9 px-9 py-4 rounded-full bg-espresso text-cream font-semibold hover:bg-moka transition">
+      <span class="animate-wiggle inline-block">📞</span> 0770 86 85 47
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="bg-espresso border-t border-caramel/10 py-14">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 grid place-items-center rounded-full bg-gradient-to-br from-caramel to-roast text-lg">☕</div>
+        <div class="leading-none">
+          <p class="font-display font-black text-xl text-cream">KOPI<span class="text-gold">.</span></p>
+          <p class="text-[10px] tracking-[.35em] text-latte/60 uppercase">Lounge 21 · Skikda</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap justify-center gap-6 text-sm text-crema/60">
+        <a href="#about" class="ul hover:text-gold transition">L'esprit</a>
+        <a href="#menu" class="ul hover:text-gold transition">La carte</a>
+        <a href="#galerie" class="ul hover:text-gold transition">Galerie</a>
+        <a href="#avis" class="ul hover:text-gold transition">Avis</a>
+        <a href="#contact" class="ul hover:text-gold transition">Contact</a>
+      </nav>
+      <a href="#hero" class="mag w-11 h-11 grid place-items-center rounded-full glass hover:bg-gold hover:text-espresso transition">↑</a>
+    </div>
+    <div class="mt-10 pt-7 border-t border-caramel/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-crema/35">
+      <p>© <span id="year"></span> KOPI Lounge 21 — Tous droits réservés.</p>
+      <p>Rue Ali Abdenour, Skikda · 0770 86 85 47</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════ LOADER ═══════════ */
+requestAnimationFrame(function(){ document.getElementById('loadbar').style.width='100%'; });
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    document.getElementById('load').classList.add('done');
+    document.querySelectorAll('#hero .rv, #hero .rv-s').forEach(function(e){ e.classList.add('in'); });
+    animateSplit();
+    startCounters();
+  }, 900);
+});
+
+/* ═══════════ GRAINS QUI TOMBENT ═══════════ */
+(function(){
+  var w = document.getElementById('beans');
+  for (var i=0;i<16;i++){
+    var b = document.createElement('span');
+    b.className = 'absolute rounded-full bg-caramel animate-beanFall';
+    var s = 4 + Math.random()*7;
+    b.style.width = s+'px';
+    b.style.height = (s*1.5)+'px';
+    b.style.left = (Math.random()*100)+'%';
+    b.style.opacity = '.25';
+    b.style.animationDuration = (10+Math.random()*14)+'s';
+    b.style.animationDelay = (-Math.random()*20)+'s';
+    w.appendChild(b);
+  }
+})();
+
+/* ═══════════ TITRE LETTRE PAR LETTRE ═══════════ */
+document.querySelectorAll('.split').forEach(function(el){
+  el.innerHTML = Array.from(el.textContent).map(function(c){
+    return '<span class="ch">' + (c===' ' ? '&nbsp;' : c) + '</span>';
+  }).join('');
+});
+function animateSplit(){
+  document.querySelectorAll('.ch').forEach(function(c,i){
+    setTimeout(function(){ c.classList.add('in'); }, i*32);
+  });
+}
+
+/* ═══════════ APPARITION AU SCROLL ═══════════ */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold:.14, rootMargin:'0px 0px -60px 0px' });
+document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s').forEach(function(e){ io.observe(e); });
+
+/* ═══════════ COMPTEURS ═══════════ */
+function startCounters(){
+  document.querySelectorAll('.num').forEach(function(n){
+    var to = parseFloat(n.dataset.to), dec = +(n.dataset.dec || 0), dur = 1600, t0 = performance.now();
+    (function step(t){
+      var p = Math.min((t - t0)/dur, 1), e = 1 - Math.pow(1-p, 3);
+      n.textContent = (to*e).toFixed(dec).replace('.', ',');
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  });
+}
+
+/* ═══════════ BARRE DE PROGRESSION + NAV ═══════════ */
+var nav = document.getElementById('nav'), bar = document.getElementById('bar');
+var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+var links = Array.prototype.slice.call(document.querySelectorAll('.nl'));
+addEventListener('scroll', function(){
+  var y = scrollY, h = document.body.scrollHeight - innerHeight;
+  bar.style.transform = 'scaleX(' + (h > 0 ? y/h : 0) + ')';
+  nav.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-500' +
+    (y > 60 ? ' bg-espresso/85 backdrop-blur-xl shadow-2xl shadow-black/40 border-b border-caramel/10' : '');
+  var cur = '';
+  secs.forEach(function(s){ if (y >= s.offsetTop - 160) cur = s.id; });
+  links.forEach(function(l){ l.classList.toggle('act', l.getAttribute('href') === '#' + cur); });
+}, { passive:true });
+
+/* ═══════════ MENU MOBILE ═══════════ */
+var mob = document.getElementById('mob');
+document.getElementById('burger').onclick = function(){
+  mob.style.maxHeight = (mob.style.maxHeight && mob.style.maxHeight !== '0px') ? '0px' : mob.scrollHeight + 'px';
+};
+document.querySelectorAll('.mlink').forEach(function(a){
+  a.onclick = function(){ mob.style.maxHeight = '0px'; };
+});
+
+/* ═══════════ HALO QUI SUIT LA SOURIS ═══════════ */
+var glow = document.getElementById('glow');
+if (matchMedia('(pointer:fine)').matches){
+  var gx = innerWidth/2, gy = innerHeight/2, tx = gx, ty = gy;
+  addEventListener('mousemove', function(e){ tx = e.clientX; ty = e.clientY; glow.style.opacity = '1'; });
+  (function loop(){
+    gx += (tx-gx)*.12; gy += (ty-gy)*.12;
+    glow.style.left = gx+'px'; glow.style.top = gy+'px';
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ═══════════ BOUTONS MAGNÉTIQUES ═══════════ */
+document.querySelectorAll('.mag').forEach(function(el){
+  el.addEventListener('mousemove', function(e){
+    var r = el.getBoundingClientRect();
+    el.style.transform = 'translate(' + ((e.clientX-r.left-r.width/2)*.22) + 'px,' + ((e.clientY-r.top-r.height/2)*.35) + 'px)';
+  });
+  el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+});
+
+/* ═══════════ CARTES 3D ═══════════ */
+function bindTilt(el){
+  el.addEventListener('mousemove', function(e){
+    var r = el.getBoundingClientRect();
+    var rx = ((e.clientY-r.top)/r.height - .5) * -9;
+    var ry = ((e.clientX-r.left)/r.width  - .5) *  9;
+    el.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(10px)';
+  });
+  el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+}
+document.querySelectorAll('.tilt').forEach(bindTilt);
+
+/* ═══════════ DONNÉES DE LA CARTE ═══════════ */
+var ITEMS = [
+  {c:'chaud', n:'Espresso',                 d:"Simple, serré, honnête. La base de tout.",             p:120, e:'☕', tag:'Signature'},
+  {c:'chaud', n:'Cappuccino',               d:"Espresso, lait vapeur, mousse veloutée.",              p:250, e:'🥛'},
+  {c:'chaud', n:'Caffè Latte',              d:"Doux et long, parfait pour les longues sessions.",     p:280, e:'🍮'},
+  {c:'chaud', n:'Flat White',               d:"Double ristretto et microfoam. Pour les puristes.",    p:300, e:'⚪', tag:'Barista'},
+  {c:'chaud', n:'V60 / Filtre',             d:"Extraction lente, notes fruitées, sans lait.",         p:350, e:'🫖'},
+  {c:'chaud', n:'Chocolat chaud',           d:"Cacao intense, chantilly maison.",                     p:300, e:'🍫'},
+  {c:'froid', n:'Iced Latte',               d:"Café glacé, lait frais, glaçons à volonté.",           p:320, e:'🧋', tag:'Top été'},
+  {c:'froid', n:'Cold Brew',                d:"Infusé 18 h à froid. Rond, puissant, sans amertume.",  p:400, e:'🧊'},
+  {c:'froid', n:'Matcha Latte',             d:"Matcha cérémonial, lait entier ou amande.",            p:450, e:'🍵', tag:'Nouveau'},
+  {c:'froid', n:'Frappé Caramel',           d:"Café frappé, caramel beurre salé, chantilly.",         p:480, e:'🥤'},
+  {c:'froid', n:'Mojito Fraise',            d:"Sans alcool, menthe fraîche et citron vert.",          p:400, e:'🍓'},
+  {c:'froid', n:'Jus pressé du jour',       d:"Orange, citron ou fruit de saison. Pressé minute.",    p:350, e:'🍊'},
+  {c:'sucre', n:'Tiramisu maison',          d:"Mascarpone, biscuit imbibé de notre espresso.",        p:450, e:'🍰', tag:'Best-seller'},
+  {c:'sucre', n:'Pancakes Nutella',         d:"Trois pancakes moelleux, banane, noisettes.",          p:600, e:'🥞'},
+  {c:'sucre', n:'Cheesecake fruits rouges', d:"Base spéculoos, coulis de fruits rouges.",             p:500, e:'🍮'},
+  {c:'sucre', n:'Croissant aux amandes',    d:"Feuilleté pur beurre, crème d'amandes.",               p:200, e:'🥐'},
+  {c:'sucre', n:'Cookie chunk',             d:"Grosses pépites de chocolat, cœur fondant.",           p:180, e:'🍪'},
+  {c:'sale',  n:'Croque KOPI',              d:"Pain de mie doré, dinde fumée, emmental.",             p:550, e:'🥪'},
+  {c:'sale',  n:'Club Sandwich',            d:"Poulet grillé, œuf, crudités, frites maison.",         p:850, e:'🍔', tag:'Copieux'},
+  {c:'sale',  n:'Tacos poulet',             d:"Poulet mariné, sauce fromagère, frites.",              p:700, e:'🌯'},
+  {c:'sale',  n:'Bowl petit-déj',           d:"Œufs, avocat, tomates cerises, pain grillé.",          p:900, e:'🥑', tag:'Brunch'}
+];
+
+var grid = document.getElementById('grid');
+function render(cat){
+  var list = (cat === 'all') ? ITEMS : ITEMS.filter(function(i){ return i.c === cat; });
+  grid.innerHTML = list.map(function(i,k){
+    return '<article class="mi glass card-shine tilt rounded-2xl p-6 opacity-0 translate-y-6 group" style="transition:opacity .55s cubic-bezier(.16,1,.3,1) '+(k*45)+'ms, transform .55s cubic-bezier(.16,1,.3,1) '+(k*45)+'ms">' +
+      '<div class="flex items-start justify-between gap-4">' +
+        '<div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-caramel/30 to-roast/30 grid place-items-center text-2xl group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">'+i.e+'</div>' +
+        '<div class="text-right"><p class="font-display text-2xl text-gold leading-none">'+i.p+'</p>' +
+        '<p class="text-[10px] tracking-[.25em] text-crema/40 uppercase mt-1">DA</p></div>' +
+      '</div>' +
+      '<h3 class="font-display text-xl text-cream mt-5 flex items-center gap-2 flex-wrap">'+i.n+
+        (i.tag ? '<span class="text-[9px] tracking-[.18em] uppercase px-2 py-1 rounded-full bg-gold/15 text-gold border border-gold/25">'+i.tag+'</span>' : '') +
+      '</h3>' +
+      '<p class="text-sm text-crema/55 mt-2 leading-relaxed">'+i.d+'</p>' +
+      '<div class="mt-5 h-px bg-gradient-to-r from-caramel/40 to-transparent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></div>' +
+    '</article>';
+  }).join('');
+
+  requestAnimationFrame(function(){
+    grid.querySelectorAll('.mi').forEach(function(el){ el.classList.remove('opacity-0','translate-y-6'); });
+  });
+  setTimeout(function(){
+    grid.querySelectorAll('.mi').forEach(function(el){ el.style.transition = ''; bindTilt(el); });
+  }, list.length*45 + 600);
+}
+render('all');
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick = function(){
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('act'); });
+    t.classList.add('act');
+    render(t.dataset.cat);
+  };
+});
+
+/* ═══════════ CARROUSEL D'AVIS ═══════════ */
+var AVIS = [
+  {t:"Enfin un vrai coffee shop à Skikda. Le cappuccino est au niveau, et la déco donne envie de rester des heures.", a:"Yacine B.", s:5},
+  {t:"Cadre magnifique, propre et calme. Idéal pour réviser. Le personnel est très accueillant.", a:"Amina K.", s:5},
+  {t:"Le cold brew est excellent et les prix restent corrects. J'y reviens chaque semaine.", a:"Sofiane M.", s:4},
+  {t:"Belle ambiance et bon café. Un peu de monde le week-end, mais ça vaut l'attente.", a:"Nadia L.", s:4}
+];
+var q = document.getElementById('quotes'), dots = document.getElementById('dots'), cur = 0, timer;
+AVIS.forEach(function(_, i){
+  var d = document.createElement('button');
+  d.setAttribute('aria-label', 'Avis ' + (i+1));
+  d.onclick = function(){ show(i); reset(); };
+  dots.appendChild(d);
+});
+function show(i){
+  cur = i;
+  var a = AVIS[i];
+  q.innerHTML = '<blockquote id="qq" class="opacity-0 translate-y-4 transition-all duration-700">' +
+    '<div class="text-gold text-xl mb-5">' + '★'.repeat(a.s) + '<span class="text-gold/25">' + '★'.repeat(5-a.s) + '</span></div>' +
+    '<p class="font-display italic text-2xl md:text-3xl text-cream leading-snug max-w-3xl mx-auto">“' + a.t + '”</p>' +
+    '<p class="mt-6 text-sm tracking-[.25em] uppercase text-latte/70">— ' + a.a + '</p>' +
+  '</blockquote>';
+  requestAnimationFrame(function(){
+    document.getElementById('qq').classList.remove('opacity-0','translate-y-4');
+  });
+  Array.prototype.slice.call(dots.children).forEach(function(d,k){
+    d.className = 'h-2 rounded-full transition-all duration-500 ' + (k===i ? 'w-8 bg-gold' : 'w-2 bg-caramel/35 hover:bg-caramel/60');
+  });
+}
+function reset(){
+  clearInterval(timer);
+  timer = setInterval(function(){ show((cur+1) % AVIS.length); }, 5200);
+}
+show(0); reset();
+
+/* ═══════════ OUVERT / FERMÉ ═══════════ */
+(function(){
+  var el = document.getElementById('statut'), h = new Date().getHours();
+  var open = (h >= 11 && h < 24);
+  el.innerHTML = open
+    ? '<span class="w-2.5 h-2.5 rounded-full bg-mint animate-pulse"></span><span class="text-sm text-crema/85">Ouvert maintenant · jusqu\'à minuit</span>'
+    : '<span class="w-2.5 h-2.5 rounded-full bg-caramel animate-pulse"></span><span class="text-sm text-crema/85">Fermé · ouvre à 11:00</span>';
+})();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
